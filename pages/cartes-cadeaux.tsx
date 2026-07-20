@@ -74,6 +74,9 @@ export default function CartesPage() {
 
       <section className="card-selection" id="commander">
         <h2>Commander une Carte</h2>
+        <p style={{ marginBottom: 16, color: 'var(--gold)', fontWeight: 600 }}>
+          Toutes les cartes ci-dessous sont disponibles sur commande.
+        </p>
         <div className="form-container">
 
           <div className="form-group">

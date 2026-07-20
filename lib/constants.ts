@@ -49,9 +49,32 @@ export const tariffs: Tariffs = {
 };
 
 export const specificCards: Record<string, string[]> = {
-  gaming: ['PlayStation (PSN)', 'Xbox', 'Nintendo', 'Roblox', 'Free Fire', 'Fortnite', 'PUBG', 'Autre (préciser)'],
-  apps:   ['iTunes / Apple', 'Google Play'],
-  robux:  ['ROBUX'],
+  gaming: [
+    'PlayStation (PSN) — Disponible sur commande',
+    'Xbox — Disponible sur commande',
+    'Nintendo — Disponible sur commande',
+    'Roblox — Disponible sur commande',
+    'Free Fire — Disponible sur commande',
+    'Fortnite — Disponible sur commande',
+    'PUBG — Disponible sur commande',
+    'Steam Wallet — Disponible sur commande',
+    'Amazon — Disponible sur commande',
+    'Epic Games — Disponible sur commande',
+    'Disney+ — Disponible sur commande',
+    'Netflix — Disponible sur commande',
+    'Spotify — Disponible sur commande',
+    'Autre (préciser) — Disponible sur commande',
+  ],
+  apps: [
+    'iTunes / Apple — Disponible sur commande',
+    'Google Play — Disponible sur commande',
+    'Microsoft Store — Disponible sur commande',
+    'Amazon Appstore — Disponible sur commande',
+    'Steam — Disponible sur commande',
+    'Discord Nitro — Disponible sur commande',
+    'Autre (préciser) — Disponible sur commande',
+  ],
+  robux: ['ROBUX — Disponible sur commande'],
 };
 
 export const reviews: Review[] = [
