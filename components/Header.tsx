@@ -49,6 +49,7 @@ export default function Header({ onContactOpen }: { onContactOpen: () => void })
             <Link href="/crypto">Crypto &amp; Monnaies</Link>
           </div>
         </div>
+        <Link href="/blog">Blog</Link>
         <Link href="/#temoignages">Avis</Link>
         {cart.length > 0 && (
           <div className="nav-cart" id="navCart" onClick={scrollToCart} style={{ cursor: 'pointer' }}>
