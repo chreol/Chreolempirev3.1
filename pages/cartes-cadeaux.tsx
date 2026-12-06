@@ -4,6 +4,7 @@ import { useCart } from '@/context/CartContext';
 import CartSection from '@/components/CartSection';
 import { tariffs, specificCards, WHATSAPP_NUMBER } from '@/lib/constants';
 import { genTransactionId } from '@/lib/utils';
+import { trackGa } from '@/lib/ga';
 
 export default function CartesPage() {
   const { cart, addToCart, clearCart, paymentMethod } = useCart();
@@ -49,6 +50,12 @@ export default function CartesPage() {
       details += `*Article ${i + 1} :*%0A- ${item.title}%0A- Détails : ${item.desc}%0A- Prix : ${item.totalPrice.toLocaleString('fr-FR')} FCFA%0A%0A`;
     });
     const msg = `Bonjour 👋%0AJe souhaite valider ma commande :%0A%0A*ID Transaction : ${id}*%0A%0A${details}*Total à valider : ${grand.toLocaleString('fr-FR')} FCFA*%0AMéthode : ${paymentMethod}%0A%0AVoici ma capture d'écran de paiement ⬇️`;
+    trackGa("purchase", {
+      transaction_id: id,
+      currency: "XAF",
+      value: grand,
+      items: cart.map((item) => ({ item_name: item.title, price: item.totalPrice, quantity: item.qty || 1 })),
+    });
     clearCart();
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
   };

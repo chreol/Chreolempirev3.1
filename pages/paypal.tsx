@@ -4,6 +4,7 @@ import { useCart } from '@/context/CartContext';
 import CartSection from '@/components/CartSection';
 import { paypalRates, WHATSAPP_NUMBER } from '@/lib/constants';
 import { genTransactionId } from '@/lib/utils';
+import { trackGa } from '@/lib/ga';
 import type { PaypalService } from '@/types';
 
 export default function PaypalPage() {
@@ -52,6 +53,12 @@ export default function PaypalPage() {
     });
     const payLine = achatTotal > 0 ? `*Total à payer : ${achatTotal.toLocaleString('fr-FR')} FCFA*%0AMéthode : ${paymentMethod}%0A%0A` : '';
     const msg = `Bonjour 👋%0AOpération(s) PayPal :%0A%0A*ID : ${id}*%0A%0A${details}${payLine}Capture d'écran ci-jointe ⬇️`;
+    trackGa("purchase", {
+      transaction_id: id,
+      currency: "XAF",
+      value: cart.reduce((sum, item) => sum + item.totalPrice, 0),
+      items: cart.map((item) => ({ item_name: item.title, price: item.totalPrice, quantity: item.qty || 1 })),
+    });
     clearCart();
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
   };

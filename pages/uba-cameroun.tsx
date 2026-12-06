@@ -4,6 +4,7 @@ import { useCart } from '@/context/CartContext';
 import CartSection from '@/components/CartSection';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 import { calcUbaFee, genTransactionId, formatFCFA } from '@/lib/utils';
+import { trackGa } from '@/lib/ga';
 
 type UbaTab = 'recharge' | 'achat';
 type SegmentId = 'seg1' | 'seg2' | 'seg3';
@@ -76,6 +77,12 @@ export default function UbaPage() {
       details += `*Article ${i + 1} :*%0A- ${item.title}%0A- ${item.desc}%0A- Prix : ${item.totalPrice.toLocaleString('fr-FR')} FCFA%0A%0A`;
     });
     const msg = `Bonjour 👋%0ACommande UBA :%0A%0A*ID : ${id}*%0A%0A${details}*Total : ${grand.toLocaleString('fr-FR')} FCFA*%0AMéthode : ${paymentMethod}%0A%0ACapture ci-jointe ⬇️`;
+    trackGa("purchase", {
+      transaction_id: id,
+      currency: "XAF",
+      value: grand,
+      items: cart.map((item) => ({ item_name: item.title, price: item.totalPrice, quantity: item.qty || 1 })),
+    });
     clearCart();
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
   };

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import type { CartItem, PaymentMethod } from '@/types';
+import { trackGa } from '@/lib/ga';
 
 interface CartContextValue {
   cart: CartItem[];
@@ -29,6 +30,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const addToCart = useCallback((item: CartItem) => {
+    trackGa("add_to_cart", {
+      currency: "XAF",
+      value: item.totalPrice,
+      items: [{ item_name: item.title, price: item.totalPrice, quantity: item.qty || 1 }],
+    });
     setCart(prev => {
       const next = [...prev, item];
       persist(next);

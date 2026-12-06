@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useCart } from '@/context/CartContext';
 import { computeCouponNet, genTransactionId, formatFCFA } from '@/lib/utils';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
+import { trackGa } from '@/lib/ga';
 
 export default function CouponsPage() {
   const { cart, addToCart, clearCart } = useCart();
@@ -65,6 +66,9 @@ export default function CouponsPage() {
     });
     const totalLine = grandTotal > 0 ? `%0A*Total net à recevoir : ${grandTotal.toLocaleString('fr-FR')} FCFA*` : '';
     const msg = `Bonjour 👋%0A*Demande(s) d'échange de coupons*%0A%0A*ID : ${id}*%0A%0A${details}${totalLine}`;
+    const gaItems = cart.map((item) => ({ item_name: item.title, price: item._net || item.totalPrice, quantity: item.qty || 1 }));
+    trackGa("begin_checkout", { currency: "XAF", value: grandTotal, items: gaItems });
+    trackGa("purchase", { transaction_id: id, currency: "XAF", value: grandTotal, items: gaItems });
     clearCart();
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
   };

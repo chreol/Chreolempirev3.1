@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { useCart } from '@/context/CartContext';
 import { ussdCode, formatFCFA } from '@/lib/utils';
+import { trackGa } from '@/lib/ga';
 import type { PaymentMethod } from '@/types';
 
 interface Props {
@@ -10,6 +12,17 @@ interface Props {
 
 export default function CartSection({ onSendOrder, filterPayable, totalLabel = 'Total à payer' }: Props) {
   const { cart, removeFromCart, paymentMethod, setPaymentMethod, grandTotal } = useCart();
+
+  useEffect(() => {
+    if (cart.length === 0) return;
+    trackGa("begin_checkout", {
+      currency: "XAF",
+      value: grandTotal,
+      items: cart.map((item) => ({ item_name: item.title, price: item.totalPrice, quantity: item.qty || 1 })),
+    });
+    // Une seule fois à l'arrivée sur le paiement, pas à chaque changement de panier.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (cart.length === 0) return null;
 
